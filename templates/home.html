@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #74ABE2 0%, #5563DE 100%);
+        font-family: 'Poppins', sans-serif;
+        color: #fff;
+    }
+
+    .hero-section {
+        min-height: 80vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 40px 20px;
+    }
+
+    h1 {
+        font-weight: 700;
+        font-size: 3rem;
+        margin-bottom: 20px;
+    }
+
+    .lead {
+        font-size: 1.25rem;
+        color: #f1f1f1;
+        max-width: 600px;
+        margin-bottom: 40px;
+    }
+
+    .btn-custom {
+        background-color: #fff;
+        color: #5563DE;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-custom:hover {
+        background-color: #5563DE;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    }
+
+    .feature-section {
+        background-color: #fff;
+        color: #212529;
+        padding: 60px 20px;
+        text-align: center;
+    }
+
+    .feature-section h2 {
+        font-weight: 700;
+        margin-bottom: 40px;
+    }
+
+    .feature {
+        margin-bottom: 30px;
+    }
+
+    .feature i {
+        font-size: 2.5rem;
+        color: #5563DE;
+        margin-bottom: 15px;
+    }
+
+    footer {
+        background-color: #212529;
+        color: #adb5bd;
+        padding: 20px 0;
+        text-align: center;
+    }
+
+    footer a {
+        color: #74ABE2;
+        text-decoration: none;
+    }
+
+    footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="hero-section">
+    <h1>Welcome to <span style="color: #FFD43B;">ToDo App</span></h1>
+    <p class="lead">Organize your day, set goals, and keep track of your progress — all in one place.</p>
+    <div>
+        <a href="{% url 'task-list' %}" class="btn btn-custom me-3">View My Tasks</a>
+        <a href="{% url 'signup' %}" class="btn btn-light btn-custom">Get Started</a>
+    </div>
+</div>
+
+<div class="feature-section">
+    <h2>Why You'll Love It</h2>
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 feature">
+                <i class="bi bi-check2-square"></i>
+                <h5>Simple & Clean Interface</h5>
+                <p>Focus on what matters most — managing your tasks without distractions.</p>
+            </div>
+            <div class="col-md-4 feature">
+                <i class="bi bi-shield-lock"></i>
+                <h5>Secure Authentication</h5>
+                <p>Keep your tasks private and secure with built-in authentication features.</p>
+            </div>
+            <div class="col-md-4 feature">
+                <i class="bi bi-lightning-charge"></i>
+                <h5>Fast & Responsive</h5>
+                <p>Built with Bootstrap for speed, responsiveness, and reliability across devices.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>&copy; 2025 ToDo App | Built with ❤️ using Django & Bootstrap</p>
+    <p>
+        <a href="{% url 'login' %}">Login</a> |
+        <a href="{% url 'signup' %}">Sign Up</a>
+    </p>
+</footer>
+{% endblock %}
